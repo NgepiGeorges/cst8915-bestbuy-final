@@ -1,0 +1,449 @@
+# AI DISCLOSURE: Adapted from the course Lab 8 manifest (aps-all-in-one.yaml) with help from
+# Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi for the CST8915 Final Project.
+#
+# Changes from Lab 8:
+#  - NO MongoDB and NO RabbitMQ pods: the app now uses Azure Cosmos DB for MongoDB and Azure Service Bus.
+#  - All settings come from the ConfigMap "bestbuy-config" and the Secret "bestbuy-secrets".
+#  - Images use the tag ":bestbuy" (GitHub Actions later changes each image to the exact commit SHA).
+---
+# order-service: receives orders from store-front and SENDS them to Azure Service Bus (queue 'orders').
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  labels:
+    app: order-service
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      nodeSelector:
+        "kubernetes.io/os": linux
+      containers:
+        - name: order-service
+          image: ngepigeorges/order-service:bestbuy
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          env:
+            - name: ORDER_QUEUE_HOSTNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_QUEUE_HOSTNAME
+            - name: ORDER_QUEUE_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_QUEUE_PORT
+            - name: ORDER_QUEUE_TRANSPORT
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_QUEUE_TRANSPORT
+            - name: ORDER_QUEUE_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_QUEUE_NAME
+            - name: ORDER_QUEUE_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_QUEUE_SENDER_NAME
+            - name: ORDER_QUEUE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bestbuy-secrets
+                  key: ORDER_QUEUE_SENDER_KEY
+            - name: ORDER_QUEUE_RECONNECT_LIMIT
+              value: "10"
+            - name: FASTIFY_ADDRESS
+              value: "0.0.0.0"
+          resources:
+            requests:
+              cpu: 1m
+              memory: 50Mi
+            limits:
+              cpu: 100m
+              memory: 256Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            failureThreshold: 12
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            failureThreshold: 3
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            failureThreshold: 5
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+  labels:
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+  selector:
+    app: order-service
+---
+# makeline-service: RECEIVES orders from Service Bus and saves them (and their status) in Azure Cosmos DB for MongoDB.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: makeline-service
+  labels:
+    app: makeline-service
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: makeline-service
+  template:
+    metadata:
+      labels:
+        app: makeline-service
+    spec:
+      nodeSelector:
+        "kubernetes.io/os": linux
+      containers:
+        - name: makeline-service
+          image: ngepigeorges/makeline-service:bestbuy
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3001
+          env:
+            - name: ORDER_QUEUE_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_QUEUE_URI
+            - name: ORDER_QUEUE_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_QUEUE_NAME
+            - name: ORDER_QUEUE_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_QUEUE_LISTENER_NAME
+            - name: ORDER_QUEUE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bestbuy-secrets
+                  key: ORDER_QUEUE_LISTENER_KEY
+            - name: ORDER_DB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: bestbuy-secrets
+                  key: ORDER_DB_URI
+            - name: ORDER_DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_DB_NAME
+            - name: ORDER_DB_COLLECTION_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_DB_COLLECTION_NAME
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 3001
+            failureThreshold: 12
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3001
+            failureThreshold: 3
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3001
+            failureThreshold: 5
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: makeline-service
+  labels:
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 3001
+      targetPort: 3001
+  selector:
+    app: makeline-service
+---
+# product-service: returns the Best Buy electronics catalog.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-service
+  labels:
+    app: product-service
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: product-service
+  template:
+    metadata:
+      labels:
+        app: product-service
+    spec:
+      nodeSelector:
+        "kubernetes.io/os": linux
+      containers:
+        - name: product-service
+          image: ngepigeorges/product-service:bestbuy
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3002
+          env:
+            - name: AI_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: AI_SERVICE_URL
+          resources:
+            requests:
+              cpu: 1m
+              memory: 1Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3002
+            failureThreshold: 3
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3002
+            failureThreshold: 5
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-service
+  labels:
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 3002
+      targetPort: 3002
+  selector:
+    app: product-service
+---
+# store-front: the customer website (public IP).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: store-front
+  labels:
+    app: store-front
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: store-front
+  template:
+    metadata:
+      labels:
+        app: store-front
+    spec:
+      nodeSelector:
+        "kubernetes.io/os": linux
+      containers:
+        - name: store-front
+          image: ngepigeorges/store-front:bestbuy
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: VUE_APP_ORDER_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_SERVICE_URL
+            - name: VUE_APP_PRODUCT_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: PRODUCT_SERVICE_URL
+          resources:
+            requests:
+              cpu: 1m
+              memory: 200Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            failureThreshold: 12
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            failureThreshold: 3
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            failureThreshold: 5
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: store-front
+  labels:
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  type: LoadBalancer
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+  selector:
+    app: store-front
+---
+# store-admin: the employee website (public IP) to see and complete orders.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: store-admin
+  labels:
+    app: store-admin
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: store-admin
+  template:
+    metadata:
+      labels:
+        app: store-admin
+    spec:
+      nodeSelector:
+        "kubernetes.io/os": linux
+      containers:
+        - name: store-admin
+          image: ngepigeorges/store-admin:bestbuy
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8081
+          env:
+            - name: VUE_APP_PRODUCT_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: PRODUCT_SERVICE_URL
+            - name: VUE_APP_MAKELINE_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: MAKELINE_SERVICE_URL
+          resources:
+            requests:
+              cpu: 1m
+              memory: 200Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            failureThreshold: 12
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            failureThreshold: 3
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            failureThreshold: 5
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: store-admin
+  labels:
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  type: LoadBalancer
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8081
+  selector:
+    app: store-admin

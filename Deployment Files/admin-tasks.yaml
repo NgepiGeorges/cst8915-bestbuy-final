@@ -1,0 +1,81 @@
+# AI DISCLOSURE: Adapted from the course Lab 8 admin-tasks.yaml with help from Claude (Anthropic, 2026).
+# Data generators for the prototype:
+#  - virtual-customer places orders (now with real Best Buy catalog prices)
+#  - virtual-worker completes orders, more slowly than customers order,
+#    so some orders stay "Pending" (this is what the manager question measures).
+# To pause them (for example before the analytics export):
+#   kubectl scale deployment virtual-customer virtual-worker --replicas=0
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: virtual-customer
+  labels:
+    app: virtual-customer
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: virtual-customer
+  template:
+    metadata:
+      labels:
+        app: virtual-customer
+    spec:
+      nodeSelector:
+        "kubernetes.io/os": linux
+      containers:
+        - name: virtual-customer
+          image: ngepigeorges/virtual-customer:bestbuy
+          imagePullPolicy: Always
+          env:
+            - name: ORDER_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: bestbuy-config
+                  key: ORDER_SERVICE_URL
+            - name: ORDERS_PER_HOUR
+              value: "240"   # one order every 15 seconds
+          resources:
+            requests:
+              cpu: 1m
+              memory: 1Mi
+            limits:
+              cpu: 5m
+              memory: 20Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: virtual-worker
+  labels:
+    app: virtual-worker
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: virtual-worker
+  template:
+    metadata:
+      labels:
+        app: virtual-worker
+    spec:
+      nodeSelector:
+        "kubernetes.io/os": linux
+      containers:
+        - name: virtual-worker
+          image: ngepigeorges/virtual-worker:bestbuy
+          imagePullPolicy: Always
+          env:
+            - name: MAKELINE_SERVICE_URL
+              value: "http://makeline-service:3001"
+            - name: ORDERS_PER_HOUR
+              value: "120"   # completes one order every 30 seconds (slower than customers)
+          resources:
+            requests:
+              cpu: 1m
+              memory: 1Mi
+            limits:
+              cpu: 5m
+              memory: 20Mi

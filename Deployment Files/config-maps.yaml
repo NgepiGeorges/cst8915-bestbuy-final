@@ -1,0 +1,30 @@
+# AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+# Non-secret settings for the Best Buy prototype. Secrets are in the Secret "bestbuy-secrets"
+# (created by scripts/deploy.sh from a local file that is NEVER committed).
+#
+# If you changed the name suffix in scripts/azure-setup.sh, change the two host names below.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bestbuy-config
+  labels:
+    app.kubernetes.io/part-of: bestbuy
+data:
+  # ---- Azure Service Bus (message broker) ----
+  ORDER_QUEUE_HOSTNAME: "bestbuy-sb-ngepi26.servicebus.windows.net"   # used by order-service (Node, rhea)
+  ORDER_QUEUE_URI: "amqps://bestbuy-sb-ngepi26.servicebus.windows.net" # used by makeline-service (Go, go-amqp)
+  ORDER_QUEUE_PORT: "5671"          # AMQP over TLS
+  ORDER_QUEUE_TRANSPORT: "tls"      # Service Bus only accepts encrypted AMQP
+  ORDER_QUEUE_NAME: "orders"
+  ORDER_QUEUE_SENDER_NAME: "order-sender"        # SAS policy with Send right only
+  ORDER_QUEUE_LISTENER_NAME: "makeline-listener" # SAS policy with Listen right only
+  # ---- Azure Cosmos DB for MongoDB (database) ----
+  ORDER_DB_NAME: "orderdb"
+  ORDER_DB_COLLECTION_NAME: "orders"
+  # ---- Azure Blob Storage (analytics export) ----
+  STORAGE_CONTAINER: "analytics"
+  # ---- Internal service URLs (Kubernetes DNS names) ----
+  ORDER_SERVICE_URL: "http://order-service:3000/"
+  PRODUCT_SERVICE_URL: "http://product-service:3002/"
+  MAKELINE_SERVICE_URL: "http://makeline-service:3001/"
+  AI_SERVICE_URL: "http://ai-service:5001/"

@@ -1,0 +1,66 @@
+# AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+# Runs the analytics exporter every hour: Cosmos DB -> CSV -> Azure Blob Storage (+ proof summary in the log).
+# Run it now (without waiting for the schedule):
+#   kubectl create job --from=cronjob/analytics-exporter export-now
+#   kubectl logs job/export-now
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: analytics-exporter
+  labels:
+    app: analytics-exporter
+    app.kubernetes.io/part-of: bestbuy
+spec:
+  schedule: "0 * * * *"            # at minute 0 of every hour (UTC)
+  concurrencyPolicy: Forbid          # never run two exports at the same time
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app: analytics-exporter
+        spec:
+          restartPolicy: Never
+          nodeSelector:
+            "kubernetes.io/os": linux
+          containers:
+            - name: analytics-exporter
+              image: ngepigeorges/analytics-exporter:bestbuy
+              imagePullPolicy: Always
+              env:
+                - name: ORDER_DB_URI
+                  valueFrom:
+                    secretKeyRef:
+                      name: bestbuy-secrets
+                      key: ORDER_DB_URI
+                - name: STORAGE_CONNECTION_STRING
+                  valueFrom:
+                    secretKeyRef:
+                      name: bestbuy-secrets
+                      key: STORAGE_CONNECTION_STRING
+                - name: ORDER_DB_NAME
+                  valueFrom:
+                    configMapKeyRef:
+                      name: bestbuy-config
+                      key: ORDER_DB_NAME
+                - name: ORDER_DB_COLLECTION_NAME
+                  valueFrom:
+                    configMapKeyRef:
+                      name: bestbuy-config
+                      key: ORDER_DB_COLLECTION_NAME
+                - name: STORAGE_CONTAINER
+                  valueFrom:
+                    configMapKeyRef:
+                      name: bestbuy-config
+                      key: STORAGE_CONTAINER
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 500m
+                  memory: 256Mi
