@@ -46,7 +46,7 @@ case "$step" in
     az cosmosdb create \
       --name "$COSMOS_ACCOUNT" --resource-group "$RG" \
       --kind MongoDB --server-version 6.0 \
-      --capabilities EnableServerless \
+      --capabilities EnableServerless EnableMongo \
       --default-consistency-level Session \
       --locations regionName="$LOCATION" failoverPriority=0 isZoneRedundant=False \
       --tags $TAGS \
