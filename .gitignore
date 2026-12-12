@@ -1,0 +1,14 @@
+# Secrets - NEVER commit (they live in ~/bestbuy-secrets/, outside this repo)
+.env
+*.env
+!.env.example
+*.b64
+kubeconfig*
+*secret*.yaml
+!Deployment Files/secrets.example.yaml
+docker-token.txt
+# Local files
+analytics/data/
+*.csv
+.DS_Store
+Thumbs.db
