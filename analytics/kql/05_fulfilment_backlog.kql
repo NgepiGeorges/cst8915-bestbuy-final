@@ -1,0 +1,13 @@
+// AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+// Part B - share of ORDERS still waiting (Pending/Processing) vs Complete.
+// One order can have several lines, so we first keep ONE row per order.
+// Select ALL lines below, then click Run.
+let TotalOrders = toscalar(Orders | summarize dcount(OrderId));
+Orders
+| summarize StatusName = take_any(StatusName) by OrderId
+| summarize OrderCount = count() by StatusName
+| extend SharePct = round(100.0 * OrderCount / TotalOrders, 1)
+| order by OrderCount desc
+
+// Same result as a pie chart (run this block separately):
+// Orders | summarize StatusName = take_any(StatusName) by OrderId | summarize OrderCount = count() by StatusName | render piechart

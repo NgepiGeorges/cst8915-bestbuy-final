@@ -1,0 +1,9 @@
+// AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+// SPOT CHECK - run the first block to get one OrderId.
+Orders | take 1 | project OrderId
+
+// Then paste that id below and run this second block.
+// Find the SAME order in Cosmos DB with: db.orders.find({orderid: "<id>"})
+Orders
+| where OrderId == "PASTE-ORDER-ID-HERE"
+| project OrderId, CreatedAt, StatusName, ProductId, ProductName, Quantity, UnitPrice, LineTotal

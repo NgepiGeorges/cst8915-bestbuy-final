@@ -1,0 +1,10 @@
+// AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+// OPTIONAL (instead of uploading the file in the "Get data" wizard).
+// 1. Storage account -> container "analytics" -> orders/orders-latest.csv -> "Generate SAS" (Read, 1 hour) -> copy "Blob SAS URL".
+// 2. Paste it between the quotes below. The h before the quote hides the URL in ADX logs.
+// 3. NEVER show the SAS URL in a screenshot or the video: it is a password for the file.
+.clear table Orders data
+
+.ingest into table Orders (
+    h'PASTE-BLOB-SAS-URL-HERE'
+) with (format='csv', ignoreFirstRecord=true)

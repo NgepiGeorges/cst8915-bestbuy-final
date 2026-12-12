@@ -1,0 +1,14 @@
+// AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+// DATA QUALITY - every result below should be 0 (zero problems).
+let Catalog = datatable(ProductId:int, CatalogPrice:real) [
+    1,1199.99, 2,1899.99, 3,699.99, 4,1999.99, 5,349.99,
+    6,179.99, 7,999.99, 8,449.99, 9,649.99, 10,399.99 ];
+Orders
+| join kind=leftouter Catalog on ProductId
+| summarize
+    UnknownProducts   = countif(isnull(CatalogPrice)),
+    WrongPrices       = countif(abs(UnitPrice - CatalogPrice) > 0.001),
+    WrongLineTotals   = countif(abs(LineTotal - round(Quantity * UnitPrice, 2)) > 0.001),
+    BadQuantities     = countif(Quantity < 1),
+    MissingTimestamps = countif(isnull(CreatedAt)),
+    DuplicateLines    = count() - dcount(strcat(OrderId, "-", ProductId))

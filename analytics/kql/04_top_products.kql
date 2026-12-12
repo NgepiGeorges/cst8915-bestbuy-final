@@ -1,0 +1,6 @@
+// AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+// Top products by revenue, with units sold
+Orders
+| summarize Revenue = round(sum(LineTotal), 2), Units = sum(Quantity) by ProductId, ProductName, Category
+| order by Revenue desc
+| take 10

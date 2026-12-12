@@ -1,0 +1,6 @@
+// AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+// Extra (bonus insight): orders per hour - uses the new CreatedAt field added to makeline-service
+Orders
+| summarize Orders = dcount(OrderId), Revenue = round(sum(LineTotal), 2) by Hour = bin(CreatedAt, 1h)
+| order by Hour asc
+| render timechart with (title="Orders per hour")

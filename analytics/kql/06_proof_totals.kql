@@ -1,0 +1,6 @@
+// AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+// PROOF - these 4 numbers must be EQUAL to:
+//   (1) the "pythonSummaryFromCsv" and "databaseAggregationSummary" printed by the exporter job log, and
+//   (2) the result of analytics/proof/proof.mongosh.js run in the Cosmos DB Mongo shell.
+Orders
+| summarize Orders = dcount(OrderId), LineItems = count(), Units = sum(Quantity), Revenue = round(sum(LineTotal), 2)

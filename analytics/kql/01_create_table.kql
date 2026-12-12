@@ -1,0 +1,16 @@
+// AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+// Run ONCE in Azure Data Explorer (free cluster), database "bestbuy".
+// Creates the table that receives the CSV exported by analytics-exporter (one row per order line).
+.create table Orders (
+    OrderId: string,
+    CustomerId: string,
+    CreatedAt: datetime,
+    Status: int,
+    StatusName: string,
+    ProductId: int,
+    ProductName: string,
+    Category: string,
+    Quantity: int,
+    UnitPrice: real,
+    LineTotal: real
+)

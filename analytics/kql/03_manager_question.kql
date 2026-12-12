@@ -1,0 +1,11 @@
+// AI DISCLOSURE: Written with help from Claude (Anthropic, 2026). Reviewed by Georges Ndongmo Ngepi.
+// MANAGER QUESTION
+// "Which product categories bring the most revenue, and what share of orders
+//  is still waiting to be fulfilled?"
+// Part A - revenue by category. Select ALL lines below, then click Run.
+let TotalRevenue = toscalar(Orders | summarize sum(LineTotal));
+Orders
+| summarize Revenue = round(sum(LineTotal), 2), Units = sum(Quantity), OrderCount = dcount(OrderId) by Category
+| extend RevenueSharePct = round(100.0 * Revenue / TotalRevenue, 1)
+| order by Revenue desc
+| render columnchart with (title="Revenue by category", xcolumn=Category, ycolumns=Revenue)
