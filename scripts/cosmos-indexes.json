@@ -1,0 +1,6 @@
+[
+  { "key": { "keys": ["_id"] } },
+  { "key": { "keys": ["orderid"] } },
+  { "key": { "keys": ["status"] } },
+  { "key": { "keys": ["createdat"] } }
+]
