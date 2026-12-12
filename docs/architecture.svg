@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 770" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
+<rect width="1290" height="770" fill="#ffffff"/>
+<text x="30" y="40" font-size="24" font-weight="700" fill="#0a2a66">Best Buy Cloud Store prototype - architecture</text>
+<text x="30" y="64" font-size="14" fill="#475569">One resource group (bestbuy-final-rg), one region (Sweden Central). Arrows = main data flow.</text>
+<rect x="30" y="140" width="130" height="56" rx="10" fill="#fff7e0" stroke="#b45309" stroke-width="2"/>
+<text x="95.0" y="164.0" font-size="15" font-weight="600" fill="#92400e" text-anchor="middle">Customer</text>
+<text x="95.0" y="182.0" font-size="12" fill="#475569" text-anchor="middle">web browser</text>
+<rect x="30" y="300" width="130" height="56" rx="10" fill="#fff7e0" stroke="#b45309" stroke-width="2"/>
+<text x="95.0" y="324.0" font-size="15" font-weight="600" fill="#92400e" text-anchor="middle">Employee</text>
+<text x="95.0" y="342.0" font-size="12" fill="#475569" text-anchor="middle">web browser</text>
+<rect x="30" y="680" width="130" height="56" rx="10" fill="#fff7e0" stroke="#b45309" stroke-width="2"/>
+<text x="95.0" y="704.0" font-size="15" font-weight="600" fill="#92400e" text-anchor="middle">Store manager</text>
+<text x="95.0" y="722.0" font-size="12" fill="#475569" text-anchor="middle">web browser</text>
+<rect x="200" y="95" width="580" height="455" rx="14" fill="#eef3fb" stroke="#2f80ed" stroke-width="2"/>
+<text x="216" y="120" font-size="14" font-weight="700" fill="#1d4ed8">Azure Kubernetes Service - bestbuy-aks (1 node, Standard_D2s_v6)</text>
+<rect x="220" y="140" width="150" height="56" rx="10" fill="#ffffff" stroke="#0a2a66" stroke-width="2"/>
+<text x="295.0" y="164.0" font-size="15" font-weight="600" fill="#0a2a66" text-anchor="middle">store-front</text>
+<text x="295.0" y="182.0" font-size="12" fill="#475569" text-anchor="middle">Vue + nginx, public IP</text>
+<rect x="220" y="220" width="150" height="56" rx="10" fill="#ffffff" stroke="#0a2a66" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="295.0" y="244.0" font-size="15" font-weight="600" fill="#0a2a66" text-anchor="middle">ai-service</text>
+<text x="295.0" y="262.0" font-size="12" fill="#475569" text-anchor="middle">Python (optional)</text>
+<rect x="220" y="300" width="150" height="56" rx="10" fill="#ffffff" stroke="#0a2a66" stroke-width="2"/>
+<text x="295.0" y="324.0" font-size="15" font-weight="600" fill="#0a2a66" text-anchor="middle">store-admin</text>
+<text x="295.0" y="342.0" font-size="12" fill="#475569" text-anchor="middle">Vue + nginx, public IP</text>
+<rect x="420" y="140" width="150" height="56" rx="10" fill="#ffffff" stroke="#0a2a66" stroke-width="2"/>
+<text x="495.0" y="164.0" font-size="15" font-weight="600" fill="#0a2a66" text-anchor="middle">order-service</text>
+<text x="495.0" y="182.0" font-size="12" fill="#475569" text-anchor="middle">Node.js (Fastify)</text>
+<rect x="420" y="220" width="150" height="56" rx="10" fill="#ffffff" stroke="#0a2a66" stroke-width="2"/>
+<text x="495.0" y="244.0" font-size="15" font-weight="600" fill="#0a2a66" text-anchor="middle">product-service</text>
+<text x="495.0" y="262.0" font-size="12" fill="#475569" text-anchor="middle">Rust - catalog</text>
+<rect x="420" y="300" width="150" height="56" rx="10" fill="#ffffff" stroke="#0a2a66" stroke-width="2"/>
+<text x="495.0" y="324.0" font-size="15" font-weight="600" fill="#0a2a66" text-anchor="middle">makeline-service</text>
+<text x="495.0" y="342.0" font-size="12" fill="#475569" text-anchor="middle">Go</text>
+<rect x="220" y="420" width="150" height="56" rx="10" fill="#ffffff" stroke="#0a2a66" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="295.0" y="444.0" font-size="15" font-weight="600" fill="#0a2a66" text-anchor="middle">virtual-customer</text>
+<text x="295.0" y="462.0" font-size="12" fill="#475569" text-anchor="middle">Rust - test orders</text>
+<rect x="420" y="420" width="150" height="56" rx="10" fill="#ffffff" stroke="#0a2a66" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="495.0" y="444.0" font-size="15" font-weight="600" fill="#0a2a66" text-anchor="middle">virtual-worker</text>
+<text x="495.0" y="462.0" font-size="12" fill="#475569" text-anchor="middle">Rust - completes orders</text>
+<rect x="610" y="420" width="150" height="56" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+<text x="685.0" y="444.0" font-size="15" font-weight="600" fill="#047857" text-anchor="middle">analytics-exporter</text>
+<text x="685.0" y="462.0" font-size="12" fill="#475569" text-anchor="middle">Python CronJob (new)</text>
+<text x="490" y="530" font-size="13" fill="#334155" text-anchor="middle">Settings: ConfigMap bestbuy-config  +  Secret bestbuy-secrets (keys never in Git)</text>
+<rect x="850" y="128" width="200" height="64" rx="10" fill="#e8f1ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="950.0" y="156.0" font-size="15" font-weight="600" fill="#1d4ed8" text-anchor="middle">Azure Service Bus</text>
+<text x="950.0" y="174.0" font-size="12" fill="#475569" text-anchor="middle">Basic - queue 'orders'</text>
+<rect x="850" y="300" width="200" height="64" rx="10" fill="#e8f1ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="950.0" y="328.0" font-size="15" font-weight="600" fill="#1d4ed8" text-anchor="middle">Azure Cosmos DB</text>
+<text x="950.0" y="346.0" font-size="12" fill="#475569" text-anchor="middle">for MongoDB - serverless</text>
+<rect x="850" y="580" width="200" height="64" rx="10" fill="#e8f1ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="950.0" y="608.0" font-size="15" font-weight="600" fill="#1d4ed8" text-anchor="middle">Azure Blob Storage</text>
+<text x="950.0" y="626.0" font-size="12" fill="#475569" text-anchor="middle">container 'analytics' (CSV)</text>
+<rect x="850" y="680" width="200" height="64" rx="10" fill="#e8f1ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="950.0" y="708.0" font-size="15" font-weight="600" fill="#1d4ed8" text-anchor="middle">Azure Data Explorer</text>
+<text x="950.0" y="726.0" font-size="12" fill="#475569" text-anchor="middle">free cluster - KQL</text>
+<rect x="1090" y="128" width="170" height="64" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1175.0" y="156.0" font-size="15" font-weight="600" fill="#6d28d9" text-anchor="middle">Docker Hub</text>
+<text x="1175.0" y="174.0" font-size="12" fill="#475569" text-anchor="middle">ngepigeorges/*</text>
+<rect x="1090" y="300" width="170" height="64" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="1175.0" y="328.0" font-size="15" font-weight="600" fill="#6d28d9" text-anchor="middle">GitHub Actions</text>
+<text x="1175.0" y="346.0" font-size="12" fill="#475569" text-anchor="middle">test - build - deploy</text>
+<text x="1175" y="400" font-size="12" fill="#6d28d9" text-anchor="middle">9 pipelines</text>
+<text x="1175" y="416" font-size="12" fill="#6d28d9" text-anchor="middle">(one per component)</text>
+<polyline points="160,168 220,168" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="190" y="160" font-size="12" fill="#334155" text-anchor="middle">1 order</text>
+<polyline points="370,168 420,168" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="395" y="160" font-size="12" fill="#334155" text-anchor="middle">2</text>
+<polyline points="570,160 850,160" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="705" y="152" font-size="12" fill="#334155" text-anchor="middle">3 send (AMQP over TLS)</text>
+<polyline points="850,182 700,182 700,318 570,318" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="745" y="250" font-size="12" fill="#334155" text-anchor="middle">4 receive</text>
+<polyline points="570,342 850,342" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="705" y="334" font-size="12" fill="#334155" text-anchor="middle">5 save order + status</text>
+<polyline points="160,328 220,328" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="370,328 420,328" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="300" y="374" font-size="12" fill="#334155" text-anchor="middle">6 complete order</text>
+<polyline points="370,182 420,236" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="370,314 420,262" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="420,248 370,248" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<polyline points="370,448 395,448 395,186 420,186" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<polyline points="495,420 495,356" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<polyline points="735,420 880,364" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="830" y="400" font-size="12" fill="#334155" text-anchor="middle">7 read all orders</text>
+<polyline points="685,476 685,612 850,612" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="768" y="604" font-size="12" fill="#334155" text-anchor="middle">8 CSV + proof summary</text>
+<polyline points="950,644 950,680" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="985" y="666" font-size="12" fill="#334155" text-anchor="middle">9 ingest</text>
+<polyline points="850,708 160,708" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="700" font-size="12" fill="#334155" text-anchor="middle">10 answer: revenue by category + % orders waiting</text>
+<polyline points="1175,300 1175,192" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#g)"/>
+<text x="1212" y="250" font-size="12" fill="#7c3aed" text-anchor="middle">build + push</text>
+<polyline points="1175,364 1175,500 780,500" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#g)"/>
+<text x="980" y="492" font-size="12" fill="#7c3aed" text-anchor="middle">deploy: kubectl set image</text>
+</svg>
