@@ -1,9 +1,14 @@
-# Best Buy Cloud Store – Cloud-Native Prototype on Azure
-
 **CST8915 Full-stack Cloud-native Development – Final Project**
-**Student:** Georges Ndongmo Ngepi · **Professor:** Ramy Mohamed · Algonquin College · Fall 2026
 
-> Video
+**Student:** Georges Ndongmo Ngepi
+
+**Student ID :** 041131489
+
+**Professor:** Ramy Mohamed
+
+Algonquin College · Fall 2026
+
+**Video** : https://www.youtube.com/watch?v=m1Bd-10Gnio 
 >
 > This is a **student prototype**. It is not affiliated with Best Buy. The logo and product pictures are my own simple drawings.
 
