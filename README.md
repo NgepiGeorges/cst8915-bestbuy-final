@@ -206,7 +206,8 @@ Starting point: the **Algonquin Pet Store (On Steroids)** repositories by Ramy M
 | 2 | Lab 7: orders disappeared when the RabbitMQ pod restarted | Deleted the pod and checked the queue | An owned broker without a persistent volume loses data → reason to use managed Service Bus here. |
 | 3 | Lab 8: I forgot to delete a resource group for 5 days (≈ 30–40 USD) | Cost Management → cost by resource group | Now I run `az group list -o table` at the end of every session and stop AKS with `scripts/aks.sh stop`. |
 | 4 | Lab 9: pipelines would fail after the old cluster was deleted | Read the failed `kubectl` step | The pipeline now skips the deploy step (warning) when `KUBE_CONFIG_DATA` is empty, and `github-setup.sh docker` removes the old kubeconfig. |
-| 5 | ⬜ TODO: a problem from this project (example: makeline could not connect to Service Bus / Cosmos DB, wrong secret, pipeline error) | ⬜ | ⬜ |
+| 5 | Cosmos DB create failed: `EnableServerless is not valid for Mongo accounts with ServerVersion equal to 3.2` | Read the error; added the `EnableMongo` capability in `azure-setup.sh` | The CLI was not applying `--server-version`; with `EnableMongo` the serverless account was created |
+| 6 | makeline-service in `CrashLoopBackOff`: "server reports wire version 6, but this version of the Go driver requires at least 9 (MongoDB 4.4)" | `kubectl logs`, then `az cosmosdb show` (version 3.6); `az cosmosdb update` and `az resource update` did not change it | The database API version must match the driver. I created a new account in the portal with version 7.0 (`bestbuy-cosmos6-ngepi26`), and makeline started |
 
 ---
 
