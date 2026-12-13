@@ -149,21 +149,24 @@ Before the export I paused the data generators (`kubectl scale deployment virtua
 
 ## 6. Monthly cost estimate (10,000 orders/month, Canada Central)
 
-Full table, assumptions and sources: **[docs/cost-estimate.md](docs/cost-estimate.md)**. These are **draft numbers from public pay-as-you-go list prices in USD, converted at 1 USD = 1.38 CAD, before student credits**. I did not have time to re-check every line in the Azure Pricing Calculator, so they should be verified before a real budget decision.
+Assumptions, all lines and sources: **[docs/cost-estimate.md](docs/cost-estimate.md)**. Pay-as-you-go list prices **before student credits**, Linux, 730 hours/month, converted at **1 USD = 1.38 CAD**.
+The two biggest lines were **verified in the Azure Pricing Calculator on December 12, 2026** ([export PDF](docs/pricing-calculator-2026-12-12.pdf)): AKS nodes and Azure Data Explorer. The smaller lines come from the public pricing pages.
 
-| Service | CAD / month |
-|---------|------------:|
-| AKS control plane (Standard tier) + 2 × D2s_v6 nodes + disks | ~333 |
-| Load Balancer + 2 public IPs | ~35 |
-| Azure Service Bus (Basic) | < 1 |
-| Azure Cosmos DB for MongoDB (serverless) | < 1 |
-| Azure Blob Storage | < 1 |
-| Azure Data Explorer (Dev/Test, 24/7) | ~127 |
-| **Total** | **~497** |
+| Service | Tier / size | USD / month | CAD / month | Source |
+|---------|-------------|------------:|------------:|--------|
+| AKS control plane | Standard tier (uptime SLA), 730 h × $0.10 | 73.00 | 100.74 | AKS pricing page |
+| AKS nodes | 2 × D2s v6, Linux, pay-as-you-go | 163.52 | 225.66 | ✅ Pricing Calculator |
+| Node OS disks | 2 × 32 GB Standard SSD | 4.80 | 6.62 | Managed disks pricing |
+| Load Balancer + 2 public IPs | Standard | 25.55 | 35.26 | LB + IP pricing |
+| Azure Service Bus | Basic, ~0.12 M operations | 0.05 | 0.07 | Service Bus pricing |
+| Azure Cosmos DB for MongoDB | Serverless, ~1 M RU + < 1 GB | 0.50 | 0.69 | Cosmos DB serverless pricing |
+| Azure Blob Storage | Standard LRS Hot, < 1 GB | 0.50 | 0.69 | Blob pricing |
+| Azure Data Explorer | Dev/Test: 1 × E2ads v5 engine (105.12) + data management (51.10) | 156.22 | 215.58 | ✅ Pricing Calculator |
+| **Total** | | **424.14** | **≈ 585** | |
 
-The order data services (Service Bus + Cosmos DB) cost **under 2 CAD** at this volume; most of the money is compute (AKS nodes).
-
----
+**What drives the cost:** compute. AKS (control plane + nodes) and the ADX cluster are about **92 %** of the total. The order data services (Service Bus + Cosmos DB) cost **under 1 CAD** at this volume.
+**My first draft was too low for ADX** (I counted only the engine). The calculator showed that a Dev/Test cluster also needs a data management instance. The calculator also adds 29.71 USD of ADX storage for its default of 100 GB/day; our data is under 1 GB, so I did not include it.
+**Cheaper option:** AKS Free tier + 1 node + stop the ADX cluster outside business hours (8 h × 22 days) → about **150 USD ≈ 210 CAD/month**, but with no uptime SLA and a single point of failure.
 
 ## 7. Deployment instructions
 
