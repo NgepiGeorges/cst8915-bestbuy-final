@@ -3,7 +3,7 @@
 **CST8915 Full-stack Cloud-native Development – Final Project**
 **Student:** Georges Ndongmo Ngepi · **Professor:** Ramy Mohamed · Algonquin College · Fall 2026
 
-> 🎥 **Manager pitch (YouTube, under 15 min):** ⬜ TODO-VIDEO-LINK
+> Video
 >
 > This is a **student prototype**. It is not affiliated with Best Buy. The logo and product pictures are my own simple drawings.
 
@@ -47,15 +47,15 @@
 
 | # | Component | Language | Source code | Docker Hub image | Successful pipeline run |
 |---|-----------|----------|-------------|------------------|-------------------------|
-| 1 | store-front | Vue.js | [NgepiGeorges/store-front-L8](https://github.com/NgepiGeorges/store-front-L8) | [ngepigeorges/store-front](https://hub.docker.com/r/ngepigeorges/store-front) | [✅ run](https://github.com/NgepiGeorges/store-front-L8/actions/runs/49044815915) |
-| 2 | store-admin | Vue.js | [NgepiGeorges/store-admin-L8](https://github.com/NgepiGeorges/store-admin-L8) | [ngepigeorges/store-admin](https://hub.docker.com/r/ngepigeorges/store-admin) | [✅ run](https://github.com/NgepiGeorges/store-admin-L8/actions/runs/49044818656) |
-| 3 | order-service | Node.js | [NgepiGeorges/order-service-L8](https://github.com/NgepiGeorges/order-service-L8) | [ngepigeorges/order-service](https://hub.docker.com/r/ngepigeorges/order-service) | [✅ run](https://github.com/NgepiGeorges/order-service-L8/actions/runs/49044821022) |
-| 4 | makeline-service | Go | [NgepiGeorges/makeline-service-L8](https://github.com/NgepiGeorges/makeline-service-L8) | [ngepigeorges/makeline-service](https://hub.docker.com/r/ngepigeorges/makeline-service) | [✅ run](https://github.com/NgepiGeorges/makeline-service-L8/actions/runs/49044823025) |
-| 5 | product-service | Rust | [NgepiGeorges/product-service-L8](https://github.com/NgepiGeorges/product-service-L8) | [ngepigeorges/product-service](https://hub.docker.com/r/ngepigeorges/product-service) | [✅ run](https://github.com/NgepiGeorges/product-service-L8/actions/runs/49044825619) |
-| 6 | ai-service (optional) | Python | [NgepiGeorges/ai-service-L8](https://github.com/NgepiGeorges/ai-service-L8) | [ngepigeorges/ai-service](https://hub.docker.com/r/ngepigeorges/ai-service) | [✅ run](https://github.com/NgepiGeorges/ai-service-L8/actions/runs/49044829042) |
-| 7 | virtual-customer | Rust | [NgepiGeorges/virtual-customer-L8](https://github.com/NgepiGeorges/virtual-customer-L8) | [ngepigeorges/virtual-customer](https://hub.docker.com/r/ngepigeorges/virtual-customer) | [✅ run](https://github.com/NgepiGeorges/virtual-customer-L8/actions/runs/49044832213) |
-| 8 | virtual-worker | Rust | [NgepiGeorges/virtual-worker-L8](https://github.com/NgepiGeorges/virtual-worker-L8) | [ngepigeorges/virtual-worker](https://hub.docker.com/r/ngepigeorges/virtual-worker) | [✅ run](https://github.com/NgepiGeorges/virtual-worker-L8/actions/runs/49044834986) |
-| 9 | analytics-exporter (new) | Python | [NgepiGeorges/bestbuy-analytics-exporter](https://github.com/NgepiGeorges/bestbuy-analytics-exporter) | [ngepigeorges/analytics-exporter](https://hub.docker.com/r/ngepigeorges/analytics-exporter) | [✅ run](https://github.com/NgepiGeorges/bestbuy-analytics-exporter/actions/runs/49044837765) |
+| 1 | store-front | Vue.js | [NgepiGeorges/store-front-L8](https://github.com/NgepiGeorges/store-front-L8) | [ngepigeorges/store-front](https://hub.docker.com/r/ngepigeorges/store-front) | [✅ run #49044815915](https://github.com/NgepiGeorges/store-front-L8/actions/runs/49044815915) |
+| 2 | store-admin | Vue.js | [NgepiGeorges/store-admin-L8](https://github.com/NgepiGeorges/store-admin-L8) | [ngepigeorges/store-admin](https://hub.docker.com/r/ngepigeorges/store-admin) | [✅ run #49044818656](https://github.com/NgepiGeorges/store-admin-L8/actions/runs/49044818656) |
+| 3 | order-service | Node.js | [NgepiGeorges/order-service-L8](https://github.com/NgepiGeorges/order-service-L8) | [ngepigeorges/order-service](https://hub.docker.com/r/ngepigeorges/order-service) | [✅ run #49044821022](https://github.com/NgepiGeorges/order-service-L8/actions/runs/49044821022) |
+| 4 | makeline-service | Go | [NgepiGeorges/makeline-service-L8](https://github.com/NgepiGeorges/makeline-service-L8) | [ngepigeorges/makeline-service](https://hub.docker.com/r/ngepigeorges/makeline-service) | [✅ run #49044823025](https://github.com/NgepiGeorges/makeline-service-L8/actions/runs/49044823025) |
+| 5 | product-service | Rust | [NgepiGeorges/product-service-L8](https://github.com/NgepiGeorges/product-service-L8) | [ngepigeorges/product-service](https://hub.docker.com/r/ngepigeorges/product-service) | [✅ run #49044825619](https://github.com/NgepiGeorges/product-service-L8/actions/runs/49044825619) |
+| 6 | ai-service (optional, image built; not deployed – no OpenAI key) | Python | [NgepiGeorges/ai-service-L8](https://github.com/NgepiGeorges/ai-service-L8) | [ngepigeorges/ai-service](https://hub.docker.com/r/ngepigeorges/ai-service) | [✅ run #49044829042](https://github.com/NgepiGeorges/ai-service-L8/actions/runs/49044829042) |
+| 7 | virtual-customer | Rust | [NgepiGeorges/virtual-customer-L8](https://github.com/NgepiGeorges/virtual-customer-L8) | [ngepigeorges/virtual-customer](https://hub.docker.com/r/ngepigeorges/virtual-customer) | [✅ run #49044832213](https://github.com/NgepiGeorges/virtual-customer-L8/actions/runs/49044832213) |
+| 8 | virtual-worker | Rust | [NgepiGeorges/virtual-worker-L8](https://github.com/NgepiGeorges/virtual-worker-L8) | [ngepigeorges/virtual-worker](https://hub.docker.com/r/ngepigeorges/virtual-worker) | [✅ run #49044834986](https://github.com/NgepiGeorges/virtual-worker-L8/actions/runs/49044834986) |
+| 9 | analytics-exporter (new) | Python | [NgepiGeorges/bestbuy-analytics-exporter](https://github.com/NgepiGeorges/bestbuy-analytics-exporter) | [ngepigeorges/analytics-exporter](https://hub.docker.com/r/ngepigeorges/analytics-exporter) | [✅ run #49044837765](https://github.com/NgepiGeorges/bestbuy-analytics-exporter/actions/runs/49044837765) |
 
 Every pipeline is the same file (`.github/workflows/ci_cd.yaml`). Each repository only has different **variables**
 (`DOCKER_IMAGE_NAME`, `K8S_KIND`, `DEPLOYMENT_NAME`, `CONTAINER_NAME`) and **secrets**
@@ -81,9 +81,9 @@ Every pipeline is the same file (`.github/workflows/ci_cd.yaml`). Each repositor
 |------|---------------|------|-----------------|
 | Run the containers | **Azure Kubernetes Service** | Free tier, 1 node `Standard_D2s_v6` | Course platform; Deployments restart failed pods; ConfigMaps and Secrets keep configuration out of the images (Twelve-Factor, Week 14). |
 | Message broker | **Azure Service Bus** | **Basic**, queue `orders` | A **managed** backing service replaces the RabbitMQ pod from Lab 7/8 – no lost messages when a pod restarts, no broker to patch (Week 10). The starter code already speaks AMQP 1.0, so only configuration changed. Basic has queues, which is all this flow needs, and costs per operation. |
-| Order database | **Azure Cosmos DB for MongoDB** | **Serverless** | Managed, MongoDB-compatible (the Go code did not change for the database). Serverless = pay only for request units used; perfect for a small, bursty prototype. Shard key `orderid` (many different values, every read/update uses it). |
+| Order database | **Azure Cosmos DB for MongoDB (RU)** | **Serverless**, MongoDB API **7.0** (`bestbuy-cosmos6-ngepi26`) | Managed, MongoDB-compatible (the Go code did not change for the database). Serverless = pay only for request units used; perfect for a small, bursty prototype. Shard key `orderid` (many different values, every read/update uses it). |
 | Analytics storage | **Azure Blob Storage** | Standard LRS, Hot | Cheap place for the exported CSV files and proof summaries; keeps history (one file per export). |
-| Analytics engine | **Azure Data Explorer** | **Free cluster** (prototype) | Managed analytics service with KQL, fast aggregations and built-in charts for the manager. The free cluster costs $0 and does not need my subscription. |
+| Analytics engine | **Azure Data Explorer** | **Free cluster** `bestbuy-free`, Europe (North Europe), database `bestbuy` | Managed analytics service with KQL, fast aggregations and built-in charts for the manager. The free cluster costs $0 and does not need my subscription. |
 | Images | **Docker Hub** | Free | Used in all labs; GitHub Actions already logs in to it. |
 
 ### Security choices
@@ -95,7 +95,7 @@ Every pipeline is the same file (`.github/workflows/ci_cd.yaml`). Each repositor
 1. **Managed vs owned broker/database.** Managed Service Bus + Cosmos DB cost a little money and give less control than RabbitMQ/MongoDB pods, but they remove the data-loss problem I reproduced in Lab 7 and the operations work. For a retailer, losing an order costs more than a few cents.
 2. **Cosmos DB serverless vs provisioned throughput.** Serverless has no minimum cost (about $0.25 per million RU) but has no fixed performance guarantee for big sustained traffic. At 10,000 orders/month, serverless is far cheaper. If traffic becomes constant and high, switch to autoscale provisioned throughput.
 3. **Service Bus Basic vs Standard.** Basic is almost free but has no topics and no duplicate detection. Standard (~10 USD/month base) would let several services subscribe to "order placed" events. I kept Basic because the flow has one producer and one consumer.
-4. **Region.** The cost estimate uses **Canada Central** (Canadian customers and data residency). The prototype runs in **Sweden Central** because my subscription blocks the `D2s_v6`/`B2s_v2` sizes in Canada Central (`NotAvailableForSubscription`). Everything is in **one region and one resource group** (`bestbuy-final-rg`) to avoid cross-region traffic and to delete everything with one command.
+4. **Region.** The cost estimate uses **Canada Central** (Canadian customers and data residency). The prototype runs in **Sweden Central** because my subscription blocks the `D2s_v6`/`B2s_v2` sizes in Canada Central (`NotAvailableForSubscription`). All Azure resources of my subscription are in **one region and one resource group** (`bestbuy-final-rg`) to avoid cross-region traffic and to delete everything with one command. The only exception is the **ADX free cluster**: it is managed by Microsoft outside my subscription and only lets me choose a continent, so it runs in Europe (North Europe).
 5. **ADX free cluster vs paid cluster.** The free cluster has no SLA and limited size – fine for a prototype, not for production. Production would use a Dev/Test or production ADX cluster (see cost estimate).
 
 ---
@@ -109,41 +109,57 @@ To make the result meaningful, I changed `virtual-customer` to use the **real ca
 
 **Queries:** [`analytics/kql/`](analytics/kql/) – `03_manager_question.kql` (revenue by category) and `05_fulfilment_backlog.kql` (share of orders waiting).
 
-### Result ⬜ TODO (fill after Part 9 of the guide)
-| Category | Revenue (CAD) | Units | Share of revenue |
-|----------|--------------:|------:|-----------------:|
-| ⬜ | | | |
+### Result (export 2026-12-13 00:37 UTC – 238 orders, 467 order lines)
 
-- ⬜ **X %** of orders were still **Pending** at export time (⬜ N of ⬜ M orders).
-- **Answer to the manager:** ⬜ (example: "Laptops bring the most revenue even if Audio sells the most units. About X % of orders wait, so we need more staff at peak time.")
+| Category | Revenue (CAD) | Orders | Share of revenue |
+|----------|--------------:|-------:|-----------------:|
+| Laptops | 136,299.08 | 59 | 28.7 % |
+| TVs | 103,898.98 | 67 | 21.9 % |
+| Phones | 79,999.20 | 53 | 16.8 % |
+| Audio | 56,357.87 | 124 | 11.9 % |
+| Gaming | 40,949.37 | 46 | 8.6 % |
+| Tablets | 30,599.32 | 42 | 6.4 % |
+| Wearables | 26,799.33 | 45 | 5.6 % |
+| **Total** | **474,903.15** | **238** | **100 %** |
+
+| Fulfilment status | Orders | Share |
+|-------------------|-------:|------:|
+| Complete | 200 | 84 % |
+| **Pending (still waiting)** | **38** | **16 %** |
+
+**Answer to the manager:** **Laptops bring the most revenue (28.7 %)**, followed by TVs (21.9 %) and Phones (16.8 %). Audio products are in the most orders (124) but bring less revenue because their price is lower. **16 % of orders were still waiting** to be fulfilled at export time, so the store should add fulfilment staff at peak times.
+
+*Note: the data was generated by `virtual-customer` (real catalog prices, weighted popularity) and `virtual-worker` (completes orders slower than customers order), plus my own test orders. It is test data, not real Best Buy sales.*
 
 ### How I know the result is correct
 | Check | Tool | Result |
 |-------|------|--------|
-| 1. CSV totals = database totals (computed two different ways) | exporter job log: `pythonSummaryFromCsv` vs `databaseAggregationSummary`, `"match": true` | ⬜ |
-| 2. ADX totals = exporter totals (orders, line items, units, revenue) | `06_proof_totals.kql` | ⬜ |
-| 3. Cosmos DB totals = ADX totals | `analytics/proof/proof.mongosh.js` in the Cosmos DB Mongo shell | ⬜ |
-| 4. Data quality: unknown products, wrong prices, wrong line totals, duplicates = 0 | `07_data_quality_checks.kql` | ⬜ |
-| 5. Spot check: one order in ADX = the same order in Cosmos DB = the same order in store-admin | `08_spot_check_one_order.kql` + `db.orders.find()` | ⬜ |
-| 6. Unit tests of the export logic (7 tests, incl. aggregation) | GitHub Actions run of analytics-exporter | ⬜ |
+| 1. CSV totals = database totals, computed two different ways | exporter job log: `pythonSummaryFromCsv` vs `databaseAggregationSummary` (MongoDB aggregation inside Cosmos DB) | ✅ 238 orders · 467 lines · 685 units · 474,903.15 — `"match": true` |
+| 2. ADX totals = exporter totals | `06_proof_totals.kql` and a row/unit check | ✅ 238 · 467 · 685 · 474,903.15 |
+| 3. Status split in ADX = exporter | `05_fulfilment_backlog.kql` | ✅ Complete 200 · Pending 38 |
+| 4. Data quality: unknown products, wrong prices, wrong line totals, bad quantities, missing timestamps, duplicate lines | `07_data_quality_checks.kql` | ✅ all 0 |
+| 5. One order followed end to end (store-front → queue → Cosmos DB → completed) | order `437160846`: 1 × 55" TV + 2 × earbuds = 1059.97, `status 2`, `createdat 2026-12-13T00:06:46Z` | ✅ same values in store-admin and Cosmos DB |
+| 6. Unit tests of the export logic (7 tests, including the aggregation) | GitHub Actions run of analytics-exporter | ✅ green |
 
-Before the export I paused the data generators (`kubectl scale ... --replicas=0`) so the data did not change between the checks.
+**Problem found by the proof:** the first ADX import with the "Get data" wizard left the integer columns empty (Units = 0, UnknownProducts = 467). Check 4 caught it. I cleared the table (`.clear table Orders data`) and loaded the same CSV with `.ingest inline` (columns by position); after that all checks were correct.
+
+Before the export I paused the data generators (`kubectl scale deployment virtual-customer virtual-worker --replicas=0`) so the data did not change between the checks.
 
 ---
 
 ## 6. Monthly cost estimate (10,000 orders/month, Canada Central)
 
-Full table, assumptions and sources: **[docs/cost-estimate.md](docs/cost-estimate.md)** ⬜ (verify in the Azure Pricing Calculator, CAD)
+Full table, assumptions and sources: **[docs/cost-estimate.md](docs/cost-estimate.md)**. These are **draft numbers from public pay-as-you-go list prices in USD, converted at 1 USD = 1.38 CAD, before student credits**. I did not have time to re-check every line in the Azure Pricing Calculator, so they should be verified before a real budget decision.
 
 | Service | CAD / month |
 |---------|------------:|
-| AKS control plane (Standard tier) + 2 × D2s_v6 nodes + disks | ⬜ ~333 |
-| Load Balancer + 2 public IPs | ⬜ ~35 |
-| Azure Service Bus (Basic) | ⬜ < 1 |
-| Azure Cosmos DB for MongoDB (serverless) | ⬜ < 1 |
-| Azure Blob Storage | ⬜ < 1 |
-| Azure Data Explorer (Dev/Test, 24/7) | ⬜ ~127 |
-| **Total** | ⬜ **~497** |
+| AKS control plane (Standard tier) + 2 × D2s_v6 nodes + disks | ~333 |
+| Load Balancer + 2 public IPs | ~35 |
+| Azure Service Bus (Basic) | < 1 |
+| Azure Cosmos DB for MongoDB (serverless) | < 1 |
+| Azure Blob Storage | < 1 |
+| Azure Data Explorer (Dev/Test, 24/7) | ~127 |
+| **Total** | **~497** |
 
 The order data services (Service Bus + Cosmos DB) cost **under 2 CAD** at this volume; most of the money is compute (AKS nodes).
 
@@ -160,14 +176,14 @@ az login
 
 bash scripts/azure-setup.sh check        # region, quota, providers, names
 bash scripts/azure-setup.sh rg
-bash scripts/azure-setup.sh cosmos
+bash scripts/azure-setup.sh cosmos       # if the CLI ignores the server version, create the account in the portal (MongoDB RU, Serverless, version 7.0) - see Troubleshooting 6
 bash scripts/azure-setup.sh servicebus
 bash scripts/azure-setup.sh storage
 bash scripts/azure-setup.sh aks          # cost starts here
 bash scripts/azure-setup.sh secrets      # keys -> ~/bestbuy-secrets/bestbuy.env (not in Git)
 
 bash scripts/deploy.sh                   # Secret + ConfigMap + all manifests
-kubectl apply -f "Deployment Files/admin-tasks.yaml"   # data generators
+kubectl apply -f "Deployment Files/admin-tasks.yaml"   # data generators (I used ORDERS_PER_HOUR 1200 / 600 for 20 min)
 bash scripts/status.sh                   # pods, public IPs, queue length
 
 bash scripts/github-setup.sh kube        # lets the pipelines deploy to this cluster
@@ -205,9 +221,11 @@ Starting point: the **Algonquin Pet Store (On Steroids)** repositories by Ramy M
 | 1 | AKS creation failed in Canada Central: `NotAvailableForSubscription` for small VM sizes | `az vm list-skus` and `az vm list-usage` per region | My subscription has region/size restrictions. Sweden Central + `Standard_D2s_v6` has quota → I used it for the prototype and kept Canada Central for the cost estimate. |
 | 2 | Lab 7: orders disappeared when the RabbitMQ pod restarted | Deleted the pod and checked the queue | An owned broker without a persistent volume loses data → reason to use managed Service Bus here. |
 | 3 | Lab 8: I forgot to delete a resource group for 5 days (≈ 30–40 USD) | Cost Management → cost by resource group | Now I run `az group list -o table` at the end of every session and stop AKS with `scripts/aks.sh stop`. |
-| 4 | Lab 9: pipelines would fail after the old cluster was deleted | Read the failed `kubectl` step | The pipeline now skips the deploy step (warning) when `KUBE_CONFIG_DATA` is empty, and `github-setup.sh docker` removes the old kubeconfig. |
-| 5 | Cosmos DB create failed: `EnableServerless is not valid for Mongo accounts with ServerVersion equal to 3.2` | Read the error; added the `EnableMongo` capability in `azure-setup.sh` | The CLI was not applying `--server-version`; with `EnableMongo` the serverless account was created |
-| 6 | makeline-service in `CrashLoopBackOff`: "server reports wire version 6, but this version of the Go driver requires at least 9 (MongoDB 4.4)" | `kubectl logs`, then `az cosmosdb show` (version 3.6); `az cosmosdb update` and `az resource update` did not change it | The database API version must match the driver. I created a new account in the portal with version 7.0 (`bestbuy-cosmos6-ngepi26`), and makeline started |
+| 4 | Lab 9 → final: the pipelines still had the kubeconfig of the deleted Lab 9 cluster | Read the failed `kubectl` step | The pipeline now skips the deploy step (warning) when `KUBE_CONFIG_DATA` is empty, and `github-setup.sh docker` removes the old kubeconfig. |
+| 5 | Cosmos DB creation failed: `EnableServerless is not valid for Mongo accounts with ServerVersion equal to 3.2` | Read the error; added the `EnableMongo` capability in `azure-setup.sh` | The CLI was not applying `--server-version`; with `EnableMongo` the serverless account was created |
+| 6 | `makeline-service` in `CrashLoopBackOff`: "server reports wire version 6, but this version of the Go driver requires at least 9 (MongoDB 4.4)" | `kubectl logs`; `az cosmosdb show` showed version 3.6; `az cosmosdb update --server-version` and `az resource update` did not change it | The database API version must match the driver. I deleted the account and created a new one in the portal with MongoDB API 7.0 (`bestbuy-cosmos6-ngepi26`); makeline started |
+| 7 | ADX: Units = 0 and UnknownProducts = 467 after importing the CSV with the "Get data" wizard | `Orders \| take 3` showed empty integer columns | The wizard mapping did not fill the int columns. `.clear table` + `.ingest inline` (CSV by position) fixed it; the quality checks proved it |
+| 8 | Pasting KQL into ADX failed (Bash text instead of data) | Checked what was in the clipboard | In Git Bash, selecting text with the mouse copies it and replaces the clipboard |
 
 ---
 
@@ -215,7 +233,7 @@ Starting point: the **Algonquin Pet Store (On Steroids)** repositories by Ramy M
 
 I used **Claude (Anthropic, model Claude Opus 5.5)** as a tutor and coding assistant for this project, following the course policy:
 - **What the AI did:** helped me plan the architecture; wrote first versions of the code changes, the new `analytics-exporter`, unit tests, Kubernetes manifests, scripts, the GitHub Actions workflow, the KQL queries, the diagram, this README, the cost table draft, and my step-by-step guide and video script.
-- **What I did:** ran every command, created and configured all Azure resources, deployed and tested the system, checked the analytics and the proof, verified prices in the Azure Pricing Calculator, fixed the problems listed above, recorded and narrated the video, and reviewed and edited all text and code. Every code file has an AI disclosure comment at the top.
+- **What I did:** ran every command, created and configured all Azure resources, deployed and tested the system, checked the analytics and the proof, fixed the problems listed above, recorded and narrated the video, and reviewed and edited all text and code. Every code file has an AI disclosure comment at the top.
 - I can explain every part of the solution. My own level: I am a student; this is my first project that combines AKS, managed services, CI/CD and analytics.
 
 Anthropic. (2026). *Claude* (Opus 5.5) [Large language model]. https://claude.ai
@@ -224,7 +242,7 @@ Anthropic. (2026). *Claude* (Opus 5.5) [Large language model]. https://claude.ai
 
 ## 11. References
 
-Microsoft. (n.d.). *Azure pricing calculator*. Retrieved ⬜ date, from https://azure.microsoft.com/pricing/calculator/
+Microsoft. (n.d.). *Azure pricing calculator*. Retrieved December 12, 2026, from https://azure.microsoft.com/pricing/calculator/
 
 Microsoft. (2026). *Get started with a free Azure Data Explorer cluster*. Microsoft Learn. https://learn.microsoft.com/azure/data-explorer/start-for-free
 
