@@ -1,6 +1,8 @@
 <!-- AI DISCLOSURE: Draft written with help from Claude (Anthropic, 2026). Numbers must be checked by Georges in the Azure Pricing Calculator (currency CAD) before submission. -->
 # Monthly cost estimate - Best Buy Cloud Store (10,000 orders / month)
 
+> **Update 2026-12-12 (after the Azure Pricing Calculator check):** AKS nodes confirmed at 163.52 USD. Azure Data Explorer Dev/Test is **156.22 USD** (engine 105.12 + data management 51.10), not 91.98: my first draft forgot the data management instance. **Corrected total: 424.14 USD ≈ 585 CAD / month.** The README section 6 table is the final version. Calculator export: [pricing-calculator-2026-12-12.pdf](pricing-calculator-2026-12-12.pdf).
+
 **Status:** DRAFT from public list prices in USD, converted at **1 USD = 1.38 CAD**.
 Before you submit, open the [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/),
 set **Currency = Canadian Dollar (CA$)** and **Region = Canada Central**, add each line below, and replace the CAD column
